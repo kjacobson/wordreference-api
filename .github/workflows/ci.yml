@@ -7,11 +7,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - run: bun run typecheck
       - run: bun run lint
       - run: bun test
+      - run: bun run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
 
   node:
     name: Node ${{ matrix.node }}
+    needs: test
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -23,11 +30,15 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: bun install --frozen-lockfile --production
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
       - name: Parse fixture under Node
         run: |
           node --input-type=module -e "
             import { readFileSync } from 'node:fs';
-            import { processHtml } from './lib/index.js';
+            import { processHtml } from 'wordref';
             const r = processHtml(readFileSync('test/fixtures/enfr-rainbow.html', 'utf8'));
             if (r.word !== 'rainbow' || !r.translations.length) throw new Error('parse failed');
             console.log('ok', r.translations.length, 'sections');

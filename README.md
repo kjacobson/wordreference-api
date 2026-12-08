@@ -11,7 +11,7 @@ yarn add wordref
 pnpm add wordref
 ```
 
-Requires Node.js 20.18.1+ (or Bun). The package is ESM-only.
+Requires Node.js 20.18.1+ (or Bun). The package is ESM-only and written in TypeScript, so type definitions are included.
 
 ## Usage
 
@@ -76,9 +76,11 @@ Audio paths are relative to `https://www.wordreference.com`. See [example.json](
 
 ```sh
 bun install
+bun run typecheck
 bun run lint
 bun test            # offline tests against saved pages in test/fixtures
 bun run test:live   # also hits wordreference.com
+bun run build       # compile src/ to dist/
 ```
 
 ## License

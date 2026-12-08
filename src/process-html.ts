@@ -1,13 +1,34 @@
 import * as cheerio from 'cheerio';
+import type { Cheerio, CheerioAPI } from 'cheerio';
+import type { Element } from 'domhandler';
 
-const clean = text => text.replace(/\s+/g, ' ').trim();
+export interface Translation {
+  from: string;
+  fromType: string;
+  fromSense: string;
+  to: string;
+  toType: string;
+  toSense: string;
+  example: { from: string[]; to: string[] };
+}
 
-/**
- * Parse a wordreference.com results page.
- * @param {string} html
- * @returns {import('./index.js').WordResult}
- */
-export default function processHtml(html) {
+export interface TranslationSection {
+  title: string;
+  translations: Translation[];
+}
+
+export interface WordResult {
+  word: string;
+  pronWR: string;
+  /** Paths relative to https://www.wordreference.com */
+  audio: string[];
+  translations: TranslationSection[];
+}
+
+const clean = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
+/** Parse a wordreference.com results page. */
+export default function processHtml(html: string): WordResult {
   const $ = cheerio.load(html);
 
   const pron = $('.pronWR').first().clone();
@@ -24,15 +45,15 @@ export default function processHtml(html) {
   };
 }
 
-function parseAudio(html) {
+function parseAudio(html: string): string[] {
   const match = html.match(/audioFiles\s*=\s*\[([^\]]*)\]/);
-  if (!match) return [];
-  return [...match[1].matchAll(/'([^']+)'|"([^"]+)"/g)].map(m => m[1] ?? m[2]);
+  if (!match?.[1]) return [];
+  return [...match[1].matchAll(/'([^']+)'|"([^"]+)"/g)].flatMap(m => m[1] ?? m[2] ?? []);
 }
 
-function parseTable($, table) {
+function parseTable($: CheerioAPI, table: Cheerio<Element>): TranslationSection {
   const header = table.find('tr.wrtopsection td').first();
-  const section = {
+  const section: TranslationSection = {
     title: header.attr('title') || clean(header.text()),
     translations: []
   };
@@ -46,17 +67,18 @@ function parseTable($, table) {
     } else if (row.find('.ToEx').length) {
       last?.example.to.push(clean(row.find('.ToEx').text()));
     } else if (row.attr('id')) {
-      section.translations.push(parseTranslation($, row));
+      section.translations.push(parseTranslation(row));
     } else if (last && row.find('.ToWrd').length) {
       // Extra translation of the previous entry (no FrWrd of its own)
-      section.translations.push({ ...parseTranslation($, row), ...pick(last, 'from', 'fromType', 'fromSense') });
+      const { from, fromType, fromSense } = last;
+      section.translations.push({ ...parseTranslation(row), from, fromType, fromSense });
     }
   });
 
   return section;
 }
 
-function parseTranslation($, row) {
+function parseTranslation(row: Cheerio<Element>): Translation {
   const fr = row.children('.FrWrd');
   const to = row.children('.ToWrd').clone();
   const sense = row.children('td').not('.FrWrd, .ToWrd').first();
@@ -74,8 +96,4 @@ function parseTranslation($, row) {
     toSense,
     example: { from: [], to: [] }
   };
-}
-
-function pick(obj, ...keys) {
-  return Object.fromEntries(keys.map(k => [k, obj[k]]));
 }

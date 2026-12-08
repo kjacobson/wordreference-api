@@ -1,6 +1,6 @@
 import { describe, expect, mock, spyOn, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import wordref, { processHtml } from '../lib/index.js';
+import wordref, { processHtml, type WordResult } from '../src/index.js';
 
 const html = readFileSync(new URL('./fixtures/enfr-rainbow.html', import.meta.url), 'utf8');
 
@@ -22,7 +22,7 @@ describe('processHtml (en -> fr "rainbow")', () => {
   });
 
   test('principal translation with examples', () => {
-    expect(result.translations[0].translations[0]).toEqual({
+    expect(result.translations[0]?.translations[0]).toEqual({
       from: 'rainbow',
       fromType: 'n',
       fromSense: '(arc of colour)',
@@ -37,7 +37,7 @@ describe('processHtml (en -> fr "rainbow")', () => {
   });
 
   test('compound forms', () => {
-    const trout = result.translations[1].translations.find(t => t.from === 'rainbow trout');
+    const trout = result.translations[1]?.translations.find(t => t.from === 'rainbow trout');
     expect(trout).toMatchObject({ to: 'truite arc-en-ciel', toType: 'nf', fromSense: '(variety of fish)' });
   });
 });
@@ -57,14 +57,14 @@ describe('deprecated callback', () => {
   test('is called with the result and warns once', async () => {
     const realFetch = globalThis.fetch;
     const emitWarning = spyOn(process, 'emitWarning').mockImplementation(() => {});
-    globalThis.fetch = mock(async () => new Response(html));
+    globalThis.fetch = mock(() => Promise.resolve(new Response(html))) as unknown as typeof fetch;
     try {
-      const callback = mock(result => result.word.toUpperCase());
+      const callback = mock((result: WordResult) => result.word.toUpperCase());
       expect(await wordref('rainbow', 'en', 'fr', callback)).toBe('RAINBOW');
-      expect(callback.mock.calls[0][0].word).toBe('rainbow');
+      expect(callback.mock.calls[0]?.[0].word).toBe('rainbow');
       await wordref('rainbow', 'en', 'fr', () => {});
       expect(emitWarning).toHaveBeenCalledTimes(1);
-      expect(emitWarning.mock.calls[0][1]).toMatchObject({ type: 'DeprecationWarning', code: 'WORDREF_CALLBACK' });
+      expect(emitWarning.mock.calls[0]?.[1]).toMatchObject({ type: 'DeprecationWarning', code: 'WORDREF_CALLBACK' });
     } finally {
       globalThis.fetch = realFetch;
       emitWarning.mockRestore();

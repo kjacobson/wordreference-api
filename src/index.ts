@@ -1,51 +1,46 @@
 import { DICTIONARIES } from './languages.js';
-import processHtml from './process-html.js';
+import processHtml, { type WordResult } from './process-html.js';
 
 export { DICTIONARIES, processHtml };
+export type { Translation, TranslationSection, WordResult } from './process-html.js';
+
+export interface WordrefOptions {
+  signal?: AbortSignal;
+}
+
+export type WordrefCallback<T> = (result: WordResult) => T;
 
 const BASE_URL = 'https://www.wordreference.com';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 
 /**
- * @typedef {object} Translation
- * @property {string} from
- * @property {string} fromType
- * @property {string} fromSense
- * @property {string} to
- * @property {string} toType
- * @property {string} toSense
- * @property {{ from: string[], to: string[] }} example
- */
-
-/**
- * @typedef {object} WordResult
- * @property {string} word
- * @property {string} pronWR
- * @property {string[]} audio
- * @property {{ title: string, translations: Translation[] }[]} translations
- */
-
-/**
  * Look up a word on wordreference.com.
- * @param {string} word Word to look up
- * @param {string} [from='en'] Source language code, e.g. 'en'
- * @param {string} [to='fr'] Target language code, e.g. 'fr'
- * @param {{ signal?: AbortSignal } | ((result: WordResult) => any)} [options]
- *   Options, or (deprecated) a callback called with the result, as in 2.x
- * @returns {Promise<WordResult>}
+ * @param word Word to look up
+ * @param from Source language code, e.g. 'en'
+ * @param to Target language code, e.g. 'fr'
  */
-export default async function wordref(word, from = 'en', to = 'fr', options = {}) {
+export default function wordref(word: string, from?: string, to?: string, options?: WordrefOptions): Promise<WordResult>;
+/**
+ * @deprecated Passing a callback is deprecated; use the returned promise instead.
+ * Resolves with whatever the callback returns, as in 2.x.
+ */
+export default function wordref<T>(word: string, from: string, to: string, callback: WordrefCallback<T>): Promise<Awaited<T>>;
+export default async function wordref<T>(
+  word: string,
+  from = 'en',
+  to = 'fr',
+  options: WordrefOptions | WordrefCallback<T> = {}
+): Promise<WordResult | Awaited<T>> {
   if (typeof options === 'function') {
     warnCallbackDeprecated();
-    // 2.x behavior: resolve with whatever the callback returns
-    return options(await lookup(word, from, to));
+    return await options(await lookup(word, from, to));
   }
   return lookup(word, from, to, options);
 }
 
 let callbackWarned = false;
-function warnCallbackDeprecated() {
+function warnCallbackDeprecated(): void {
   if (callbackWarned) return;
   callbackWarned = true;
   process.emitWarning(
@@ -54,7 +49,7 @@ function warnCallbackDeprecated() {
   );
 }
 
-async function lookup(word, from, to, { signal } = {}) {
+async function lookup(word: string, from: string, to: string, { signal }: WordrefOptions = {}): Promise<WordResult> {
   if (typeof word !== 'string' || !word.trim()) {
     throw new TypeError('word must be a non-empty string');
   }
@@ -66,10 +61,10 @@ async function lookup(word, from, to, { signal } = {}) {
   const response = await fetch(`${BASE_URL}/${dict}/${encodeURIComponent(word.trim())}`, {
     // WordReference's bot check sets this cookie with JS and reloads the page
     headers: { 'User-Agent': USER_AGENT, Cookie: 'nginx_wr_human=1' },
-    signal
+    signal: signal ?? null
   });
   if (!response.ok) {
-    throw new Error(`WordReference responded with HTTP ${response.status}`);
+    throw new Error(`WordReference responded with HTTP ${String(response.status)}`);
   }
 
   const html = await response.text();

@@ -2,7 +2,7 @@
  * WordReference bilingual dictionaries, as `${from}${to}` codes.
  * WordReference uses `cz` for Czech and `gr` for Greek.
  */
-export const DICTIONARIES = new Set([
+export const DICTIONARIES: ReadonlySet<string> = new Set([
   // English <-> X
   'enes', 'esen',
   'enfr', 'fren',
