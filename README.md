@@ -69,7 +69,7 @@ Audio paths are relative to `https://www.wordreference.com`. See [example.json](
 ## Upgrading from 2.x
 
 - ESM only: use `import wordref from 'wordref'`.
-- Promise-only: the `callback` argument was removed.
+- Use the returned promise. Passing a `callback` as the fourth argument still works but is deprecated: it emits a `DeprecationWarning` once and will be removed in a future major version. Errors now reject the promise and the callback isn't called.
 - Errors are now thrown instead of being written to `error.txt`. No more `debug.txt` files.
 
 ## Development

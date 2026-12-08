@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test';
+import { describe, expect, mock, spyOn, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import wordref, { processHtml } from '../lib/index.js';
 
@@ -50,6 +50,25 @@ describe('input validation', () => {
 
   test('rejects empty words', async () => {
     await expect(wordref('  ')).rejects.toThrow(TypeError);
+  });
+});
+
+describe('deprecated callback', () => {
+  test('is called with the result and warns once', async () => {
+    const realFetch = globalThis.fetch;
+    const emitWarning = spyOn(process, 'emitWarning').mockImplementation(() => {});
+    globalThis.fetch = mock(async () => new Response(html));
+    try {
+      const callback = mock(result => result.word.toUpperCase());
+      expect(await wordref('rainbow', 'en', 'fr', callback)).toBe('RAINBOW');
+      expect(callback.mock.calls[0][0].word).toBe('rainbow');
+      await wordref('rainbow', 'en', 'fr', () => {});
+      expect(emitWarning).toHaveBeenCalledTimes(1);
+      expect(emitWarning.mock.calls[0][1]).toMatchObject({ type: 'DeprecationWarning', code: 'WORDREF_CALLBACK' });
+    } finally {
+      globalThis.fetch = realFetch;
+      emitWarning.mockRestore();
+    }
   });
 });
 
