@@ -1,4 +1,4 @@
-# wordref [![NPM version][npm-image]][npm-url]
+# wordref
 
 > Look up words on [wordreference.com](https://www.wordreference.com) and get the results as JSON.
 
@@ -6,7 +6,9 @@
 
 ```sh
 bun add wordref
-# or: npm install wordref
+npm install wordref
+yarn add wordref
+pnpm add wordref
 ```
 
 Requires Node.js 20.18.1+ (or Bun). The package is ESM-only.
@@ -83,6 +85,3 @@ bun run test:live   # also hits wordreference.com
 
 MIT © [Fabian Gutierrez](https://fabiangutierrez.co)
 Original: https://github.com/fega/wordreference-api
-
-[npm-image]: https://badge.fury.io/js/wordref.svg
-[npm-url]: https://npmjs.org/package/wordref
