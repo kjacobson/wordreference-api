@@ -23,7 +23,7 @@ console.log(result);
 ### `wordref(word, from = 'en', to = 'fr', { signal }?) => Promise<WordResult>`
 
 - `word`: the word to look up.
-- `from` / `to`: language codes. The pair must be one of WordReference's dictionaries (see `DICTIONARIES`): English to or from `es`, `fr`, `it`, `de`, `pt`, `nl`, `sv`, `ru`, `pl`, `ro`, `cz`, `gr`, `tr`, `zh`, `ja`, `ko` or `ar`, and Spanish to or from `fr`, `pt`, `it`, `de` or `ca`.
+- `from` / `to`: language codes. The pair must be one of WordReference's dictionaries (see `DICTIONARIES`): English to or from `es`, `fr`, `it`, `de`, `pt`, `nl`, `sv`, `ru`, `pl`, `ro`, `cz`, `gr`, `tr`, `zh`, `ja`, `ko` or `ar`, and Spanish to or from `fr`, `pt`, `it` or `de`.
 - `signal`: an optional `AbortSignal`, for example `AbortSignal.timeout(5000)`.
 
 The promise rejects if the language pair is unsupported, the request fails, or no translations are found.
