@@ -1,1 +1,82 @@
-undefined
+{
+  "word": "rainbow",
+  "pronWR": "/ˈreɪnbəʊ/",
+  "audio": [
+    "/audio/en/uk/general/en069238.mp3",
+    "/audio/en/us/us/en069238.mp3",
+    "/audio/en/uk/rp/en069238.mp3",
+    "/audio/en/uk/Yorkshire/en069238-55.mp3",
+    "/audio/en/scot/en069238.mp3",
+    "/audio/en/us/south/en069238.mp3",
+    "/audio/en/Irish/en069238.mp3",
+    "/audio/en/Jamaica/en069238.mp3"
+  ],
+  "translations": [
+    {
+      "title": "Principal Translations",
+      "translations": [
+        {
+          "from": "rainbow",
+          "fromType": "n",
+          "fromSense": "(arc of colour)",
+          "to": "arc-en-ciel",
+          "toType": "nm",
+          "toSense": "",
+          "example": {
+            "from": [
+              "After the rain, the sun reappeared and Daisy saw a rainbow arching over the fields."
+            ],
+            "to": [
+              "Après la pluie, le soleil est réapparu et Daisy a vu un arc-en-ciel au-dessus des champs."
+            ]
+          }
+        },
+        {
+          "from": "rainbow of [sth]",
+          "fromType": "n",
+          "fromSense": "figurative ([sth] colourful)",
+          "to": "arc-en-ciel de [qch]",
+          "toType": "nm + prép",
+          "toSense": "",
+          "example": {
+            "from": [
+              "Terry's shirt was a rainbow of colours."
+            ],
+            "to": [
+              "La chemise de Larry était un arc-en-ciel de couleurs."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Compound Forms",
+      "translations": [
+        {
+          "from": "rainbow fish",
+          "fromType": "",
+          "fromSense": "(fish)",
+          "to": "poisson arc-en-ciel",
+          "toType": "nm",
+          "toSense": "",
+          "example": {
+            "from": [],
+            "to": []
+          }
+        },
+        {
+          "from": "rainbow trout",
+          "fromType": "n",
+          "fromSense": "(variety of fish)",
+          "to": "truite arc-en-ciel",
+          "toType": "nf",
+          "toSense": "",
+          "example": {
+            "from": [],
+            "to": []
+          }
+        }
+      ]
+    }
+  ]
+}

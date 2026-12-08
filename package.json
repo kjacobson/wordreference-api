@@ -1,29 +1,27 @@
 {
   "name": "wordref",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "An API to access wordreference.com",
-  "homepage": "https://github.com/William5553/wordref",
+  "homepage": "https://github.com/wkangg/wordref",
   "author": {
     "name": "William Kang",
-    "email": "contact@williamk.ga"
+    "email": "william@wkang.ca"
   },
-  "funding": [
-    {
-      "type": "individual",
-      "url": "https://paypal.me/WilliamKang90"
-    }
-  ],
+  "type": "module",
+  "exports": "./lib/index.js",
+  "main": "lib/index.js",
   "engines": {
-    "node": "^10.12.0 || >=12.0.0"
+    "node": ">=20.18.1"
   },
   "files": [
     "lib"
   ],
   "scripts": {
-    "lint": "eslint . --ext js",
-    "lint:fix": "eslint . --fix --ext js"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "bun test",
+    "test:live": "LIVE=1 bun test"
   },
-  "main": "lib/index.js",
   "keywords": [
     "wordreference",
     "api",
@@ -31,31 +29,20 @@
     "scraping",
     "JSON"
   ],
-  "devDependencies": {
-    "babel-eslint": "^6.1.2",
-    "babel-plugin-transform-async-to-generator": "^6.22.0",
-    "babel-preset-env": "^1.7.0",
-    "babel-register": "^6.23.0",
-    "chai": "^3.5.0",
-    "chai-as-promised": "^6.0.0",
-    "del": "^2.0.2",
-    "eslint": "^7.16.0",
-    "eslint-plugin-babel": "^3.3.0",
-    "isparta": "^4.0.0",
-    "mocha": "^8.2.1"
-  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/william5553/wordref.git"
+    "url": "git+https://github.com/wkangg/wordref.git"
   },
   "bugs": {
-    "url": "https://github.com/william5553/wordref/issues"
+    "url": "https://github.com/wkangg/wordref/issues"
   },
   "license": "MIT",
   "dependencies": {
-    "babel-core": "^6.26.3",
-    "babel-polyfill": "^6.26.0",
-    "cheerio": "^0.22.0",
-    "got": "^11.8.1"
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
   }
 }
