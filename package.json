@@ -41,8 +41,8 @@
     "cheerio": "^1.2.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
     "globals": "^17.15.0"
   }
 }
